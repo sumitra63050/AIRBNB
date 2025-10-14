@@ -9,18 +9,19 @@ const listingSchema  = new Schema({
     },
     description: String,
     image: {
-        url : {
-        type: String,
         
-        default : "https://www.gentinghotel.co.uk/_next/image?url=https%3A%2F%2Fs3.eu-west-2.amazonaws.com%2Fstaticgh.gentinghotel.co.uk%2Fuploads%2Fhero%2FSuiteNov2022_0008_1920.jpg&w=3840&q=75",
-        set: (v) => 
-            v === "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaFbICSl0manaY8GTV5op10hrv27To_jdhOw&s" : v
+        filename : String,
+        url : String,
+        
+        // default : "https://www.gentinghotel.co.uk/_next/image?url=https%3A%2F%2Fs3.eu-west-2.amazonaws.com%2Fstaticgh.gentinghotel.co.uk%2Fuploads%2Fhero%2FSuiteNov2022_0008_1920.jpg&w=3840&q=75",
+        // set: (v) => 
+        //     !v === "" ? "https://pix10.agoda.net/hotelImages/39930276/-1/064f4bdeec3bbf5fb443da3ef0385034.jpg?ce=0&s=702x392" : v
     },
-    filename : {
-        type : String,
-        default : "listingImage"
-    }
-    },
+    // filename : {
+    //     type : String,
+    //     default : "listingImage"
+    // }
+   // },
     price: Number,
     location: String,
     country: String,
@@ -32,7 +33,7 @@ const listingSchema  = new Schema({
     ],
     owner : {
         type : Schema.Types.ObjectId,
-       ref: "User",
+       ref: "User"
     },
 });
 

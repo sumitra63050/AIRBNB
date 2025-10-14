@@ -72,9 +72,9 @@ app.use((req,res,next) => {
 
 app.use("/" , userRouter);
 
-app.get("/" , (req,res)=>{
-    res.send("serving working well!"); 
-});
+// app.get("/" , (req,res)=>{
+//     res.send("serving working well!"); 
+// });
 
 //Index Route
 app.get("/listings" , wrapAsync(async (req, res) =>{
