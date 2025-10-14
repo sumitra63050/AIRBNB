@@ -66,6 +66,7 @@ passport.deserializeUser(User.deserializeUser());
 app.use((req,res,next) => {
     res.locals.success =req.flash("success");
     res.locals.error =req.flash("error");
+    res.locals.currUser = req.user;
     next();
 });
 
@@ -92,12 +93,15 @@ app.get("/listings/new" , isLoggedIn , wrapAsync(async(req,res)=> {
 //Show Route
 app.get("/listings/:id", wrapAsync(async(req ,res) =>{
     let {id} = req.params;
-    const listing = await Listing.findById(id).populate("reviews");
+    const listing = await Listing.findById(id)
+    .populate("reviews")
+    .populate("owner");
 
     if(!listing){
     req.flash("error" , "listing you requested does not exist !"); 
     return res.redirect("/listings");
    }
+   console.log(listing);
     res.render("listings/show.ejs" , {listing});
     
 }));
@@ -115,6 +119,7 @@ app.delete("/listings/:id/reviews/:reviewId" , wrapAsync(async(req , res)=> {
   app.post("/listings" ,isLoggedIn, wrapAsync(async(req,res) =>{
   // let {title ,description, image, price, location , country} = req.body;
   const newListing = new Listing(req.body.listing);
+  newListing.owner = req.user._id;
   await newListing.save();
   req.flash("success" , "listing was created !");
   res.redirect("/listings");
@@ -189,6 +194,7 @@ app.put("/listings/:id" ,isLoggedIn , wrapAsync(async (req , res) =>{
 
 
 //DELETE Route
+
 app.delete("/listings/:id" , isLoggedIn , wrapAsync(async (req , res) =>{
      let {id} = req.params;
      let deletedListing = await Listing.findByIdAndDelete(id);
